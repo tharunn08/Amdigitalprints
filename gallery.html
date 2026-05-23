@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Our Work | AM Digital Prints, Bangalore</title>
+  <meta name="description" content="Explore our portfolio of premium printing and branding work — signage, banners, brochures, visiting cards, and more.">
+  <link rel="stylesheet" href="am-styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Gallery hero */
+    .gal-hero { padding: 10rem 0 4rem; position: relative; overflow: hidden; }
+    .gal-hero-bg { position:absolute;inset:0; background: radial-gradient(ellipse at 70% 30%, rgba(200,16,46,0.10) 0%, transparent 60%), radial-gradient(ellipse at 20% 70%, rgba(123,63,191,0.08) 0%, transparent 60%); }
+    .gal-hero-grid { position:absolute;inset:0;opacity:0.025;background-image:linear-gradient(rgba(200,16,46,1) 1px,transparent 1px),linear-gradient(90deg,rgba(200,16,46,1) 1px,transparent 1px);background-size:60px 60px; }
+    .gal-container { max-width: 1480px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+    .gal-hero-inner { text-align: center; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; color: var(--ink-dim); letter-spacing: 0.1em; margin-bottom: 1.6rem; text-transform: uppercase; }
+    .breadcrumb a { color: var(--red); text-decoration: none; }
+    .gal-hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5.5vw, 4.8rem); font-weight: 700; line-height: 1.05; margin: 0.6rem 0 1.4rem; letter-spacing: -0.02em; }
+    .gal-hero-title .grad { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; }
+    .gal-hero-desc { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.85; max-width: 640px; margin: 0 auto; }
+
+    /* Filter chips */
+    .gal-filters { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 2.6rem 0 0; }
+    .gal-chip { padding: 0.55rem 1.2rem; border-radius: 999px; background: rgba(255,255,255,0.7); border: 1px solid rgba(20,18,26,0.08); color: var(--ink-soft); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: var(--transition); backdrop-filter: blur(10px); }
+    .gal-chip:hover { transform: translateY(-2px); border-color: rgba(200,16,46,0.4); color: var(--red); }
+    .gal-chip.active { background: var(--grad-brand); color: #fff; border-color: transparent; box-shadow: 0 8px 22px -8px rgba(200,16,46,0.45); }
+    .gal-count { display: inline-block; margin-left: 0.4rem; font-size: 0.7rem; opacity: 0.8; }
+
+    /* Masonry grid */
+    .gal-section { padding: 4rem 0 7rem; }
+    .gal-grid {
+      column-count: 3;
+      column-gap: 1.5rem;
+    }
+    @media (max-width: 1180px) { .gal-grid { column-count: 2; column-gap: 1.2rem; } }
+    @media (max-width: 640px)  { .gal-grid { column-count: 2; column-gap: 0.8rem; } }
+    @media (max-width: 420px)  { .gal-grid { column-count: 1; } }
+
+    .gal-item {
+      position: relative;
+      width: 100%;
+      margin: 0 0 1.5rem;
+      border-radius: var(--radius, 16px);
+      overflow: hidden;
+      cursor: pointer;
+      break-inside: avoid;
+      background: var(--bg-2);
+      box-shadow: 0 4px 20px -8px rgba(20,18,26,0.10);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .gal-item.visible { opacity: 1; transform: translateY(0); }
+    .gal-item:hover { box-shadow: 0 20px 50px -16px rgba(200,16,46,0.30), 0 8px 30px -10px rgba(123,63,191,0.20); }
+    .gal-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+    .gal-item:hover img { transform: scale(1.06); }
+
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(20,18,26,0.85) 100%);
+      opacity: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.4rem;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay-info {
+      color: #fff;
+      transform: translateY(10px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gal-item:hover .gal-overlay-info { transform: translateY(0); }
+    .gal-overlay-cap {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+    .gal-overlay-hint {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .gal-zoom-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--red);
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 18px -6px rgba(20,18,26,0.30);
+    }
+    .gal-item:hover .gal-zoom-badge { opacity: 1; transform: scale(1); }
+
+    /* Empty state */
+    .gal-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 5rem 1rem;
+      color: var(--ink-dim);
+    }
+    .gal-empty i {
+      font-size: 3rem;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    /* Lightbox */
+    .lb-overlay {
+      position: fixed; inset: 0;
+      background: rgba(20,18,26,0.95);
+      backdrop-filter: blur(14px);
+      z-index: 99998;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .lb-overlay.open { opacity: 1; visibility: visible; }
+    .lb-stage {
+      position: relative;
+      width: min(94vw, 1280px);
+      height: min(90vh, 900px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-img {
+      max-width: 100%; max-height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 30px 80px -10px rgba(0,0,0,0.5);
+      transform: scale(0.92);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .lb-overlay.open .lb-img { transform: scale(1); opacity: 1; }
+    .lb-caption {
+      position: absolute; bottom: -3rem; left: 0; right: 0;
+      text-align: center;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+    .lb-count {
+      position: absolute; top: -3rem; left: 0;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+    .lb-close:hover, .lb-prev:hover, .lb-next:hover {
+      background: var(--grad-brand);
+      border-color: transparent;
+      transform: scale(1.08);
+    }
+    .lb-close { top: -3.4rem; right: 0; }
+    .lb-prev { left: -5rem; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: -5rem; top: 50%; transform: translateY(-50%); }
+    .lb-prev:hover, .lb-next:hover { transform: translateY(-50%) scale(1.08); }
+    @media (max-width: 860px) {
+      .lb-prev { left: 0.5rem; }
+      .lb-next { right: 0.5rem; }
+      .lb-close { top: 1rem; right: 1rem; }
+      .lb-count { top: 1rem; left: 1rem; }
+      .lb-caption { bottom: 1rem; }
+    }
+
+    body.lb-open { overflow: hidden; }
+
+    /* Load-more / spinner */
+    .gal-loader {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 0;
+      color: var(--ink-dim);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo-wrap">
+      <img src="logo.png" alt="AM Digital Prints" class="preloader-logo-img">
+      <div class="preloader-ring"></div>
+    </div>
+    <div class="preloader-brand">AM Digital Prints</div>
+    <div class="preloader-tagline">Your Complete Printing &amp; Branding Destination</div>
+    <div class="preloader-bar"></div>
+  </div>
+</div>
+
+<div class="page-transition"></div>
+<a href="https://wa.me/919739706789?text=Hi! I want to see more of your work." class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="AM Digital Prints"><div class="nav-logo-text"><span class="nav-logo-name">AM Digital Prints</span><span class="nav-logo-tagline">Your Complete Printing &amp; Branding Destination</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a href="https://www.instagram.com/am_digital_prints" target="_blank" style="color:#e1306c;"><i class="fab fa-instagram"></i></a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+919739706789" class="btn-call"><i class="fas fa-phone-alt"></i> Call Now</a>
+      <a href="https://wa.me/919739706789" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-close" style="position:absolute;top:2rem;right:2rem;background:none;border:none;color:var(--cream);font-size:2rem;cursor: pointer;"><i class="fas fa-times"></i></button>
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta" style="margin-top:1rem;">
+    <a href="tel:+919739706789" class="btn-primary" style="justify-content:center;"><i class="fas fa-phone-alt"></i> Call Now</a>
+    <a href="https://wa.me/919739706789" target="_blank" class="btn-green" style="justify-content:center;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="gal-hero">
+  <div class="gal-hero-bg"></div>
+  <div class="gal-hero-grid"></div>
+  <div class="gal-container">
+    <div class="gal-hero-inner">
+      <div class="breadcrumb" data-reveal><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:0.5rem;"></i><span>Gallery</span></div>
+      <div class="section-label" data-reveal data-reveal-delay="100" style="justify-content:center;">Our Work</div>
+      <h1 class="gal-hero-title" data-reveal data-reveal-delay="150">
+        A Portfolio Of <span class="grad">Premium Craft</span>
+      </h1>
+      <p class="gal-hero-desc" data-reveal data-reveal-delay="250">
+        Every sign board, banner, card, and brochure we make is a small story. Browse a curated selection of recent work for clients across Bangalore — and imagine what we can craft for your brand.
+      </p>
+      <div class="gal-filters" data-reveal data-reveal-delay="350" id="gal-filters">
+        <!-- Filters injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY GRID -->
+<section class="gal-section">
+  <div class="gal-container">
+    <div class="gal-grid" id="gal-grid">
+      <div class="gal-loader" id="gal-loader">
+        <i class="fas fa-circle-notch fa-spin"></i> &nbsp; Loading gallery…
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lb-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lb-stage">
+    <div class="lb-count" id="lb-count">1 / 1</div>
+    <button class="lb-close" id="lb-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button class="lb-prev" id="lb-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <button class="lb-next" id="lb-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-name">AM Digital Prints</div>
+      <div class="footer-tagline">Your Complete Printing &amp; Branding Destination</div>
+      <p class="footer-desc">Bangalore's trusted name for premium printing and branding solutions.</p>
+      <div class="footer-gstin">GSTIN: 29FUZPD5992L1ZB</div>
+    </div>
+    <div class="footer-col"><h4>Services</h4><ul>
+      <li><a href="signboard.html">Sign Boards</a></li><li><a href="led-sign.html">LED Signage</a></li>
+      <li><a href="flex-banner.html">Flex Banners</a></li><li><a href="visiting-cards.html">Visiting Cards</a></li>
+      <li><a href="brochures.html">Brochures</a></li><li><a href="vinyl.html">Vinyl Stickers</a></li>
+      <li><a href="standee.html">Standees</a></li><li><a href="sunboard.html">Sunboard</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4>
+      <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fas fa-phone-alt"></i></div><div class="footer-contact-text"><a href="tel:+919739706789">+91 97397 06789</a></div></div>
+      <div class="footer-contact-item"><div class="footer-contact-icon" style="color:#25d366;border-color:rgba(37,211,102,0.3)"><i class="fab fa-whatsapp"></i></div><div class="footer-contact-text"><a href="https://wa.me/919739706789" target="_blank">WhatsApp Chat</a></div></div>
+      <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div><div class="footer-contact-text">Banashankari 3rd Stage, Bangalore — 560085</div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span class="current-year"></span> AM Digital Prints. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/am_digital_prints" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/919739706789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p class="footer-credit">Made with <i class="fas fa-heart" style="color:var(--red)"></i> in Bangalore &nbsp;·&nbsp; Made by <a href="#" class="footer-credit-link">Trion Code Solutions</a></p>
+  </div>
+</footer>
+
+<script src="am-scripts.js"></script>
+<script src="gallery-config.js"></script>
+<script>
+/* ============================================================
+   AM Digital Prints — Gallery Engine
+   ============================================================
+   Loads images from three sources, in this order:
+     1. SERVICE_GALLERY_PHOTOS (defined in gallery-config.js)
+     2. Numbered slots:  gallery/gallery1.jpg … gallery{N}.jpg
+     3. EXTRA_GALLERY_PHOTOS (manual list in gallery-config.js)
+
+   Any image that fails to load is silently skipped, so it's safe
+   to list a large number of numbered slots — missing files are
+   handled gracefully.
+   ============================================================ */
+
+(function () {
+  const grid = document.getElementById('gal-grid');
+  const loader = document.getElementById('gal-loader');
+  const filtersWrap = document.getElementById('gal-filters');
+
+  // Build the master list
+  const allItems = [];
+
+  // 1) Service photos
+  if (typeof SERVICE_GALLERY_PHOTOS !== 'undefined') {
+    SERVICE_GALLERY_PHOTOS.forEach((p) => {
+      allItems.push({ src: p.src, caption: p.caption || 'Our Work', tag: 'service' });
+    });
+  }
+
+  // 2) Numbered slots: gallery/gallery1.jpg … gallery{N}.jpg
+  const slots = (typeof NUMBERED_SLOTS !== 'undefined') ? NUMBERED_SLOTS : 30;
+  const numberedExts = ['jpg', 'jpeg', 'png', 'webp'];
+  for (let i = 1; i <= slots; i++) {
+    // We add ALL extensions and let the load-test filter them out
+    numberedExts.forEach((ext) => {
+      allItems.push({
+        src: `gallery/gallery${i}.${ext}`,
+        caption: 'Custom Work',
+        tag: 'custom',
+        numbered: true,
+        slot: i,
+      });
+    });
+  }
+
+  // 3) Extra (custom-named) photos
+  if (typeof EXTRA_GALLERY_PHOTOS !== 'undefined') {
+    EXTRA_GALLERY_PHOTOS.forEach((entry) => {
+      if (typeof entry === 'string') {
+        allItems.push({ src: `gallery/${entry}`, caption: prettify(entry), tag: 'custom' });
+      } else if (entry && entry.src) {
+        const src = entry.src.indexOf('/') === -1 ? `gallery/${entry.src}` : entry.src;
+        allItems.push({ src: src, caption: entry.caption || prettify(entry.src), tag: 'custom' });
+      }
+    });
+  }
+
+  function prettify(filename) {
+    return filename
+      .replace(/\.[^.]+$/, '')
+      .replace(/[-_]/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  // ── Test each image — keep only files that actually exist ──
+  const validItems = [];
+  const seenNumberedSlots = new Set(); // avoid duplicates from .jpg/.jpeg/.png/.webp probes
+
+  let testedCount = 0;
+  const totalToTest = allItems.length;
+
+  function buildGrid() {
+    // Sort: service photos first, then custom (numbered before extras)
+    validItems.sort((a, b) => {
+      if (a.tag === b.tag) return 0;
+      if (a.tag === 'service') return -1;
+      return 1;
+    });
+
+    renderGrid('all');
+    setupFilters();
+  }
+
+  function renderGrid(filter) {
+    grid.innerHTML = '';
+    const list = (filter === 'all') ? validItems : validItems.filter((i) => i.tag === filter);
+
+    if (list.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'gal-empty';
+      empty.innerHTML = '<i class="fas fa-image"></i><h3 style="margin-top:1rem;font-family:Playfair Display,serif;">No photos in this category yet</h3><p style="margin-top:0.5rem;font-size:0.9rem;">Check back soon — we add new work regularly.</p>';
+      grid.appendChild(empty);
+      return;
+    }
+
+    list.forEach((item, idx) => {
+      const el = document.createElement('div');
+      el.className = 'gal-item';
+      el.setAttribute('data-index', idx);
+      el.innerHTML = `
+        <img src="${item.src}" alt="${item.caption}" loading="lazy">
+        <div class="gal-overlay">
+          <div class="gal-overlay-info">
+            <div class="gal-overlay-cap">${item.caption}</div>
+            <div class="gal-overlay-hint"><i class="fas fa-search-plus"></i> Click to view</div>
+          </div>
+        </div>
+        <div class="gal-zoom-badge"><i class="fas fa-expand"></i></div>
+      `;
+      el.addEventListener('click', () => openLightbox(idx, list));
+      grid.appendChild(el);
+
+      // Stagger reveal
+      setTimeout(() => el.classList.add('visible'), 30 * idx);
+    });
+  }
+
+  function setupFilters() {
+    const serviceCount = validItems.filter((i) => i.tag === 'service').length;
+    const customCount = validItems.filter((i) => i.tag === 'custom').length;
+    const total = validItems.length;
+
+    let html = `<button class="gal-chip active" data-filter="all">All <span class="gal-count">${total}</span></button>`;
+    if (serviceCount > 0)
+      html += `<button class="gal-chip" data-filter="service">Service Work <span class="gal-count">${serviceCount}</span></button>`;
+    if (customCount > 0)
+      html += `<button class="gal-chip" data-filter="custom">Featured <span class="gal-count">${customCount}</span></button>`;
+
+    filtersWrap.innerHTML = html;
+    filtersWrap.querySelectorAll('.gal-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        filtersWrap.querySelectorAll('.gal-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderGrid(chip.getAttribute('data-filter'));
+      });
+    });
+  }
+
+  // ── Probe each candidate image ──
+  if (totalToTest === 0) {
+    loader.innerHTML = '<i class="fas fa-image"></i> &nbsp; No photos yet — add some to /gallery/ to get started.';
+    setupFilters();
+    return;
+  }
+
+  allItems.forEach((item) => {
+    const probe = new Image();
+    probe.onload = () => {
+      // For numbered probes (multiple extensions per slot), only keep the first that loads
+      if (item.numbered) {
+        if (seenNumberedSlots.has(item.slot)) {
+          tally();
+          return;
+        }
+        seenNumberedSlots.add(item.slot);
+      }
+      validItems.push(item);
+      tally();
+    };
+    probe.onerror = tally;
+    probe.src = item.src;
+  });
+
+  function tally() {
+    testedCount++;
+    if (testedCount >= totalToTest) {
+      buildGrid();
+    }
+  }
+
+  // ── Lightbox ──
+  const lb = document.getElementById('lb-overlay');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-caption');
+  const lbCount = document.getElementById('lb-count');
+  let lbList = [];
+  let lbIdx = 0;
+
+  function openLightbox(idx, list) {
+    lbList = list;
+    lbIdx = idx;
+    showLightbox();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lb-open');
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lb-open');
+  }
+  function showLightbox() {
+    const it = lbList[lbIdx];
+    lbImg.src = it.src;
+    lbImg.alt = it.caption;
+    lbCap.textContent = it.caption;
+    lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+  }
+  function nextLb() { lbIdx = (lbIdx + 1) % lbList.length; showLightbox(); }
+  function prevLb() { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; showLightbox(); }
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-next').addEventListener('click', nextLb);
+  document.getElementById('lb-prev').addEventListener('click', prevLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') nextLb();
+    if (e.key === 'ArrowLeft') prevLb();
+  });
+})();
+</script>
+</body>
+</html>

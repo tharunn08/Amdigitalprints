@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AM Digital Prints — Premium Printing & Branding Studio, Bangalore</title>
+  <meta name="description" content="Your complete printing & branding destination. Sign boards, LED signage, flex banners, visiting cards, brochures and more. Bangalore's finest printing & branding studio.">
+  
+  <link rel="preload" as="image" href="logo.png">
+  <link rel="preload" as="image" href="store.jpg">
+  <link rel="stylesheet" href="am-styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ========== HOMEPAGE STYLES ========== */
+
+    /* === HERO === */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 9rem 0 5rem;
+    }
+    .hero-bg-wash {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 900px 700px at 75% 25%, rgba(200,16,46,0.14), transparent 60%),
+        radial-gradient(ellipse 700px 500px at 15% 70%, rgba(123,63,191,0.12), transparent 60%);
+    }
+    /* Subtle dot grid */
+    .hero-dots {
+      position: absolute; inset: 0; opacity: 0.4;
+      background-image: radial-gradient(rgba(20,15,30,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 0%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 0%, transparent 80%);
+    }
+    /* Floating decorative blobs */
+    .hero-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); pointer-events: none;
+      opacity: 0.5;
+    }
+    .hero-blob.b1 { width: 380px; height: 380px; background: var(--red); top: -120px; right: 15%; animation: floatBlob 14s ease-in-out infinite; }
+    .hero-blob.b2 { width: 320px; height: 320px; background: var(--purple); bottom: -100px; left: 10%; animation: floatBlob 16s ease-in-out infinite reverse; }
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1320px; margin: 0 auto; padding: 0 2rem;
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.4rem 1rem 0.4rem 0.45rem;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(200,16,46,0.18);
+      border-radius: 999px; margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px -8px rgba(200,16,46,0.20);
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red); position: relative;
+      box-shadow: 0 0 0 4px rgba(200,16,46,0.15);
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(200,16,46,0.15); }
+      50%      { box-shadow: 0 0 0 8px rgba(200,16,46,0.05); }
+    }
+    .hero-badge span {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.2vw, 5.4rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--ink); letter-spacing: -0.025em;
+      margin-bottom: 1.8rem;
+    }
+    .hero-title .line { display: block; }
+    .hero-title .grad {
+      background: var(--grad-brand);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .hero-title .italic { font-style: italic; font-weight: 400; }
+
+    .hero-desc {
+      font-size: 1.08rem; color: var(--ink-soft);
+      line-height: 1.75; margin-bottom: 2.5rem;
+      max-width: 520px; font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+
+    .hero-stats {
+      display: flex; gap: 3rem; padding-top: 2.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700;
+      background: var(--grad-brand);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.7rem; color: var(--ink-dim);
+      letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 700; margin-top: 0.4rem;
+    }
+
+    /* === Hero right column — visual showcase === */
+    .hero-visual { position: relative; }
+    .hero-card-main {
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 30px 80px -20px rgba(200,16,46,0.25),
+        0 12px 40px -12px rgba(123,63,191,0.15),
+        0 0 0 1px rgba(255,255,255,0.5) inset;
+      transform: rotate(-2deg);
+      transition: transform 0.6s var(--ease-out);
+      aspect-ratio: 4/5;
+      position: relative;
+    }
+    .hero-card-main:hover { transform: rotate(0deg) scale(1.02); }
+    .hero-card-main img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+    }
+    .hero-card-main::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(160deg, transparent 50%, rgba(200,16,46,0.25) 100%);
+      pointer-events: none;
+    }
+    .hero-img-fallback {
+      width: 100%; height: 100%;
+      background: var(--grad-brand-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; color: var(--red);
+    }
+    .hero-img-fallback i { font-size: 4rem; opacity: 0.55; }
+    .hero-img-fallback span { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; opacity: 0.6; }
+
+    .hero-card-badge {
+      position: absolute; top: -1.8rem; right: -1.5rem;
+      width: 130px; height: 130px; border-radius: 50%;
+      background: var(--grad-brand);
+      display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800;
+      box-shadow: 0 20px 50px -10px rgba(200,16,46,0.45);
+      z-index: 5;
+      animation: rotateSlow 14s linear infinite;
+    }
+    @keyframes rotateSlow { to { transform: rotate(360deg); } }
+    .hero-card-badge span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; line-height: 1;
+      animation: rotateSlow 14s linear infinite reverse;
+    }
+    .hero-card-badge span:last-child {
+      font-size: 0.55rem; letter-spacing: 0.18em;
+      text-transform: uppercase; margin-top: 0.3rem;
+      animation: rotateSlow 14s linear infinite reverse;
+    }
+
+    .hero-float-card {
+      position: absolute; bottom: -1.5rem; left: -2rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px; padding: 1.1rem 1.5rem;
+      z-index: 5;
+      box-shadow: 0 20px 40px -12px rgba(20,15,30,0.18);
+      animation: floatY 3s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .hero-float-card-top {
+      display: flex; align-items: center; gap: 0.55rem;
+      margin-bottom: 0.4rem;
+    }
+    .hero-float-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.15);
+    }
+    .hero-float-label { font-size: 0.65rem; color: var(--ink-dim); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+    .hero-float-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--ink); font-weight: 700; }
+
+    /* Floating mini cards for atmosphere */
+    .hero-mini-card {
+      position: absolute;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      display: flex; align-items: center; gap: 0.6rem;
+      box-shadow: 0 14px 30px -12px rgba(20,15,30,0.12);
+      z-index: 4;
+    }
+    .hero-mini-card i {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--grad-brand-soft);
+      color: var(--red);
+      display: grid; place-items: center;
+      font-size: 0.9rem;
+    }
+    .hero-mini-card-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .hero-mini-card-text strong { font-size: 0.82rem; color: var(--ink); font-weight: 700; }
+    .hero-mini-card-text small { font-size: 0.62rem; color: var(--ink-dim); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+    .hero-mini-1 { top: 20%; right: -3rem; animation: floatY 3.5s ease-in-out infinite; }
+    .hero-mini-2 { top: 55%; left: -3.5rem; animation: floatY 4s ease-in-out infinite 0.5s; }
+
+    /* === SERVICES === */
+    .services-section { padding: 7rem 0; position: relative; }
+    .services-container { max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.3rem;
+    }
+    .service-card {
+      position: relative; border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; text-decoration: none;
+      display: block;
+      background: #fff;
+      border: 1px solid var(--line);
+      transition: var(--transition);
+      aspect-ratio: 3/4;
+      box-shadow: var(--shadow-sm);
+    }
+    .service-card img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s var(--ease-out);
+      display: block;
+    }
+    .service-card-placeholder {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      background: var(--grad-brand-soft);
+      transition: var(--transition);
+    }
+    .service-card-placeholder i {
+      font-size: 3rem;
+      background: var(--grad-brand);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      opacity: 0.85;
+    }
+    .service-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 25%, rgba(20,15,30,0.65) 75%, rgba(200,16,46,0.85) 100%);
+      opacity: 0; transition: opacity 0.5s ease;
+    }
+    .service-card:hover .service-card-overlay { opacity: 1; }
+    .service-card-content {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.6rem 1.4rem;
+      z-index: 2;
+    }
+    .service-card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,0.95);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 0.9rem; font-size: 1.05rem;
+      color: var(--red);
+      transform: translateY(8px); opacity: 0;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-card-icon { transform: translateY(0); opacity: 1; }
+    .service-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--ink); font-weight: 700;
+      margin-bottom: 0.25rem; line-height: 1.2;
+      transition: color 0.35s ease;
+    }
+    .service-card:hover .service-card-name { color: #fff; }
+    .service-card-hint {
+      font-size: 0.7rem; color: var(--ink-dim);
+      letter-spacing: 0.12em; display: flex; align-items: center; gap: 0.4rem;
+      font-weight: 600; text-transform: uppercase;
+      transition: color 0.35s ease;
+    }
+    .service-card:hover .service-card-hint { color: rgba(255,255,255,0.85); }
+    .service-card-arrow {
+      position: absolute; top: 1.1rem; right: 1.1rem;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; color: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      transform: scale(0) rotate(-45deg);
+      transition: transform 0.45s var(--ease-out);
+      box-shadow: 0 6px 16px -4px rgba(200,16,46,0.30);
+      z-index: 2;
+    }
+    .service-card:hover {
+      border-color: rgba(200,16,46,0.20);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-8px);
+    }
+    .service-card:hover img { transform: scale(1.12); }
+    .service-card:hover .service-card-arrow { transform: scale(1) rotate(0deg); }
+
+    /* === WHY US === */
+    .why-section { padding: 7rem 0; position: relative; overflow: hidden; }
+    .why-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(123,63,191,0.06) 0%, transparent 60%);
+    }
+    .why-container { max-width: 1320px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5rem; align-items: center; }
+    .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+    .why-feature {
+      padding: 2rem 1.8rem;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: var(--transition);
+      backdrop-filter: blur(12px);
+      position: relative; overflow: hidden;
+    }
+    .why-feature::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--grad-brand);
+      opacity: 0; transition: opacity 0.4s ease;
+      z-index: 0;
+    }
+    .why-feature > * { position: relative; z-index: 1; }
+    .why-feature:hover::before { opacity: 1; }
+    .why-feature:hover {
+      transform: translateY(-6px);
+      border-color: transparent;
+      box-shadow: 0 22px 50px -16px rgba(200,16,46,0.40);
+    }
+    .why-feature:hover h3, .why-feature:hover p { color: #fff !important; }
+    .why-feature:hover .why-feature-icon {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border-color: rgba(255,255,255,0.3);
+    }
+    .why-feature-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--grad-brand-soft);
+      border: 1px solid rgba(200,16,46,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--red); margin-bottom: 1.2rem;
+      transition: var(--transition);
+    }
+    .why-feature h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.15rem;
+      color: var(--ink); margin-bottom: 0.5rem; transition: color 0.4s ease;
+    }
+    .why-feature p { font-size: 0.86rem; color: var(--ink-dim); line-height: 1.7; transition: color 0.4s ease; }
+
+    .why-stats {
+      display: flex; gap: 2.5rem; padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      margin-top: 2rem;
+    }
+
+    /* === PORTFOLIO === */
+    .portfolio-section { padding: 7rem 0; position: relative; }
+    .portfolio-container { max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+    .portfolio-header { text-align: center; margin-bottom: 3.5rem; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1.2rem;
+    }
+    .portfolio-item {
+      border-radius: var(--radius); overflow: hidden;
+      position: relative; cursor: pointer;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      height: 240px;
+      text-decoration: none;
+      display: block;
+    }
+    .portfolio-item.tall { grid-row: span 2; height: auto; min-height: 500px; }
+    .portfolio-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .portfolio-item-ph {
+      width: 100%; height: 240px;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 0.8rem;
+      color: var(--red); font-size: 0.7rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      background: var(--grad-brand-soft);
+      font-weight: 700;
+    }
+    .portfolio-item.tall .portfolio-item-ph { height: 500px; }
+    .portfolio-item-ph i { font-size: 2.2rem; opacity: 0.65; }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,16,46,0.92), rgba(123,63,191,0.92));
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.45s ease;
+    }
+    .portfolio-overlay-text { text-align: center; }
+    .portfolio-overlay-text i { font-size: 1.6rem; color: #fff; margin-bottom: 0.6rem; display: block; }
+    .portfolio-overlay-text span { font-size: 0.82rem; color: #fff; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(200,16,46,0.20);
+    }
+    .portfolio-item:hover img { transform: scale(1.1); }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+    /* === TESTIMONIALS === */
+    .testimonials-section { padding: 7rem 0; position: relative; }
+    .testimonials-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.5), transparent);
+      pointer-events: none;
+    }
+    .testimonials-container { max-width: 1320px; margin: 0 auto; padding: 0 2rem; position: relative; }
+    .testimonials-header { text-align: center; margin-bottom: 4rem; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testimonial-card {
+      padding: 2.3rem 2rem;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute; top: 0.6rem; right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem; line-height: 1;
+      background: var(--grad-brand);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; opacity: 0.18;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(200,16,46,0.20);
+    }
+    .testimonial-stars {
+      color: #f59e0b;
+      font-size: 0.95rem; letter-spacing: 0.15em; margin-bottom: 1.2rem;
+    }
+    .testimonial-text {
+      font-size: 0.95rem; color: var(--ink-soft); line-height: 1.75;
+      margin-bottom: 1.5rem; font-style: italic; position: relative; z-index: 1;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 0.85rem; }
+    .testimonial-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--grad-brand);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fff;
+      font-weight: 700;
+      box-shadow: 0 6px 16px -4px rgba(200,16,46,0.40);
+    }
+    .testimonial-name { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+    .testimonial-role { font-size: 0.74rem; color: var(--ink-dim); font-weight: 500; }
+
+    /* === CTA === */
+    .cta-section {
+      padding: 6rem 0; position: relative; overflow: hidden;
+    }
+    .cta-container {
+      max-width: 1080px; margin: 0 auto; padding: 0 2rem;
+      position: relative; z-index: 2;
+    }
+    .cta-inner {
+      background: var(--grad-brand);
+      border-radius: var(--radius-lg);
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 40px 90px -20px rgba(200,16,46,0.45), 0 16px 40px -16px rgba(123,63,191,0.30);
+    }
+    .cta-inner::before, .cta-inner::after {
+      content: ''; position: absolute; border-radius: 50%;
+      pointer-events: none;
+    }
+    .cta-inner::before {
+      width: 600px; height: 600px;
+      top: -300px; right: -200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 60%);
+    }
+    .cta-inner::after {
+      width: 500px; height: 500px;
+      bottom: -250px; left: -150px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 60%);
+    }
+    .cta-inner > * { position: relative; z-index: 1; }
+    .cta-inner .section-label { color: #fff; }
+    .cta-inner .section-label::before, .cta-inner .section-label::after { background: rgba(255,255,255,0.8); }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      color: #fff; font-weight: 700; margin-bottom: 1.4rem;
+      line-height: 1.1; letter-spacing: -0.015em;
+    }
+    .cta-title .italic { font-style: italic; }
+    .cta-sub {
+      color: rgba(255,255,255,0.9); font-size: 1.05rem; line-height: 1.7;
+      margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;
+    }
+    .cta-actions { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.8rem; }
+    .cta-actions .btn-primary {
+      background: #fff; color: var(--red);
+      box-shadow: 0 14px 32px -10px rgba(0,0,0,0.25);
+    }
+    .cta-actions .btn-primary::before {
+      background: linear-gradient(135deg, #fff5f7 0%, #fff 100%);
+    }
+    .cta-actions .btn-outline {
+      background: transparent; color: #fff; border-color: rgba(255,255,255,0.5);
+    }
+    .cta-actions .btn-outline:hover { background: #fff; color: var(--red); border-color: #fff; }
+    .cta-address {
+      font-size: 0.85rem; color: rgba(255,255,255,0.85);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .cta-address i { color: #fff; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { max-width: 460px; margin: 0 auto; }
+      .hero-mini-1, .hero-mini-2 { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-item.tall { grid-row: auto; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 8rem 0 4rem; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-stat-num { font-size: 2rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+      .why-features { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .cta-inner { padding: 3.5rem 1.8rem; }
+      .hero-card-badge { width: 100px; height: 100px; top: -1.2rem; right: -0.8rem; }
+      .hero-card-badge span:first-child { font-size: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions a { justify-content: center; }
+      .cta-actions { flex-direction: column; align-items: stretch; }
+      .cta-actions a { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo-wrap">
+      <img src="logo.png" alt="AM Digital Prints" class="preloader-logo-img">
+      <div class="preloader-ring"></div>
+    </div>
+    <div class="preloader-brand">AM Digital Prints</div>
+    <div class="preloader-tagline">Your Complete Printing &amp; Branding Destination</div>
+    <div class="preloader-bar"></div>
+  </div>
+</div>
+
+<!-- PAGE TRANSITION -->
+<div class="page-transition"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919739706789?text=Hi! I'm interested in your printing services." class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="AM Digital Prints">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">AM Digital Prints</span>
+        <span class="nav-logo-tagline">Your Complete Printing & Branding Destination</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <a href="https://www.instagram.com/am_digital_prints?igsh=aDFuMGMwbmM0cWg2" target="_blank" style="color: #e1306c;">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+919739706789" class="btn-call"><i class="fas fa-phone-alt"></i> Call Now</a>
+      <a href="https://wa.me/919739706789?text=Hi! I need a quote for printing." target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close" style="position:absolute;top:2rem;right:2rem;background:none;border:none;font-size:2rem;">
+    <i class="fas fa-times"></i>
+  </button>
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta">
+    <a href="tel:+919739706789" class="btn-primary" style="justify-content:center;"><i class="fas fa-phone-alt"></i> +91 97397 06789</a>
+    <a href="https://wa.me/919739706789?text=Hi! I'm interested in your printing services." target="_blank" class="btn-green" style="justify-content:center;"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-wash"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge" data-reveal data-reveal-delay="100">
+        <div class="hero-badge-dot"></div>
+        <span>Premium Printing & Branding Studio · Bangalore</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="line" data-reveal data-reveal-delay="200">Your Complete</span>
+        <span class="line grad" data-reveal data-reveal-delay="300"><em>Printing &amp; Branding</em></span>
+        <span class="line" data-reveal data-reveal-delay="400">Destination.</span>
+      </h1>
+      <p class="hero-desc" data-reveal data-reveal-delay="500">
+        From cinematic sign boards to refined business cards — we craft print that elevates your brand. Premium materials, precision craft, and a service that feels personal.
+      </p>
+      <div class="hero-actions" data-reveal data-reveal-delay="600">
+        <a href="services.html" class="btn-primary"><i class="fas fa-layer-group"></i> Explore Services</a>
+        <a href="https://wa.me/919739706789?text=Hi! I want a quote for printing services." target="_blank" class="btn-outline"><i class="fab fa-whatsapp"></i> Get a Quote</a>
+      </div>
+      <div class="hero-stats" data-reveal data-reveal-delay="700">
+        <div>
+          <div class="hero-stat-num"><span data-target="10" data-suffix="+">0+</span></div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span data-target="500" data-suffix="+">0+</span></div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span data-target="8">0</span></div>
+          <div class="hero-stat-label">Service Lines</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal="right" data-reveal-delay="300">
+      <div class="hero-card-main">
+        <img src="store.jpg" alt="AM Digital Prints Studio" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="hero-img-fallback" style="display:none;">
+          <i class="fas fa-store"></i>
+          <span>AM Digital Prints Studio</span>
+        </div>
+      </div>
+      <div class="hero-card-badge">
+        <span>10+</span>
+        <span>Years of craft</span>
+      </div>
+      <div class="hero-float-card">
+        <div class="hero-float-card-top">
+          <div class="hero-float-dot"></div>
+          <div class="hero-float-label">Now Accepting Orders</div>
+        </div>
+        <div class="hero-float-text">Same-Day Delivery</div>
+      </div>
+      <div class="hero-mini-card hero-mini-1">
+        <i class="fas fa-award"></i>
+        <div class="hero-mini-card-text">
+          <strong>Premium</strong>
+          <small>Materials</small>
+        </div>
+      </div>
+      <div class="hero-mini-card hero-mini-2">
+        <i class="fas fa-bolt"></i>
+        <div class="hero-mini-card-text">
+          <strong>Fast</strong>
+          <small>Turnaround</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="services-container">
+    <div class="services-header">
+      <div class="section-label" data-reveal>Our Services</div>
+      <h2 class="section-title" data-reveal data-reveal-delay="100">Everything Your <span class="gold">Brand Needs</span></h2>
+      <p style="color:var(--ink-dim);max-width:560px;margin:1.4rem auto 0;line-height:1.8;font-size:1rem;" data-reveal data-reveal-delay="200">
+        From bold outdoor signage to refined print collateral — crafted with precision, delivered with pride.
+      </p>
+    </div>
+    <div class="services-grid">
+      <a href="signboard.html" class="service-card" data-reveal data-reveal-delay="100">
+        <img src="service-sign.jpg" alt="Premium Sign Boards" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-sign-hanging"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-sign-hanging"></i></div>
+          <div class="service-card-name">Sign Boards</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Premium Quality</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="led-sign.html" class="service-card" data-reveal data-reveal-delay="150">
+        <img src="service-led.jpg" alt="LED Signage" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-lightbulb"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-lightbulb"></i></div>
+          <div class="service-card-name">LED Signage</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Glowing 24/7</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="flex-banner.html" class="service-card" data-reveal data-reveal-delay="200">
+        <img src="service-flex.jpg" alt="Flex Banners" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-flag"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-flag"></i></div>
+          <div class="service-card-name">Flex Banners</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Any Size</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="visiting-cards.html" class="service-card" data-reveal data-reveal-delay="250">
+        <img src="service-cards.jpg" alt="Luxury Visiting Cards" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-id-card"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-id-card"></i></div>
+          <div class="service-card-name">Visiting Cards</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Luxury Finish</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="brochures.html" class="service-card" data-reveal data-reveal-delay="300">
+        <img src="service-brochures.jpg" alt="Premium Brochures" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-book-open"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-book-open"></i></div>
+          <div class="service-card-name">Brochures</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Professional</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="vinyl.html" class="service-card" data-reveal data-reveal-delay="350">
+        <img src="service-vinyl.jpg" alt="Vinyl Stickers" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-film"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-film"></i></div>
+          <div class="service-card-name">Vinyl Stickers</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Weatherproof</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="standee.html" class="service-card" data-reveal data-reveal-delay="400">
+        <img src="service-standee.jpg" alt="Roll-Up Standees" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-person-booth"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-person-booth"></i></div>
+          <div class="service-card-name">Roll-Up Standees</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Event-Ready</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="sunboard.html" class="service-card" data-reveal data-reveal-delay="450">
+        <img src="service-sunboard.jpg" alt="Sunboard Printing" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="service-card-placeholder" style="display:none;"><i class="fas fa-sun"></i></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-icon"><i class="fas fa-sun"></i></div>
+          <div class="service-card-name">Sunboard Printing</div>
+          <div class="service-card-hint"><i class="fas fa-arrow-right"></i> Lightweight & Crisp</div>
+        </div>
+        <div class="service-card-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:3rem;" data-reveal>
+      <a href="services.html" class="btn-outline">View All Services <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="why-bg"></div>
+  <div class="why-container">
+    <div class="why-grid">
+      <div>
+        <div class="section-label" data-reveal>Why Choose Us</div>
+        <h2 class="section-title" data-reveal data-reveal-delay="100">
+          Where <span class="gold">Quality</span><br>Meets Craft
+        </h2>
+        <p style="color:var(--ink-dim);line-height:1.85;margin:1.5rem 0 2rem;font-size:1rem;" data-reveal data-reveal-delay="200">
+          With over a decade serving Bangalore's businesses, we bring unmatched quality, fast turnaround, and competitive pricing to every project — without compromising on craft.
+        </p>
+        <div class="why-stats" data-reveal data-reveal-delay="300">
+          <div>
+            <div class="stat-number"><span data-target="10" data-suffix="+">0+</span></div>
+            <div class="stat-label">Years Active</div>
+          </div>
+          <div>
+            <div class="stat-number"><span data-target="500" data-suffix="+">0+</span></div>
+            <div class="stat-label">Projects Done</div>
+          </div>
+          <div>
+            <div class="stat-number"><span data-target="100" data-suffix="%">0%</span></div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-features" data-reveal data-reveal-delay="200">
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Premium Quality</h3>
+          <p>High-grade materials and cutting-edge printing technology for outstanding results.</p>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Fast Turnaround</h3>
+          <p>Urgent orders delivered same-day. We never compromise on speed or quality.</p>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="fas fa-tag"></i></div>
+          <h3>Best Pricing</h3>
+          <p>Transparent, competitive pricing with no hidden costs. Value for every rupee.</p>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Trusted Partner</h3>
+          <p>Hundreds of Bangalore businesses trust us for all their printing needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO PREVIEW -->
+<section class="portfolio-section">
+  <div class="portfolio-container">
+    <div class="portfolio-header">
+      <div class="section-label" data-reveal>Our Work</div>
+      <h2 class="section-title" data-reveal data-reveal-delay="100">Work That <span class="gold">Speaks Volumes</span></h2>
+      <p style="color:var(--ink-dim);max-width:520px;margin:1.4rem auto 0;line-height:1.8;font-size:1rem;" data-reveal data-reveal-delay="200">
+        Real projects. Real impact. A glimpse into what we create for Bangalore's finest businesses.
+      </p>
+    </div>
+    <div class="portfolio-grid">
+      <a href="signboard.html" class="portfolio-item tall" data-reveal>
+        <img src="images/signboard/signboard1.jpg" alt="Sign Board" loading="lazy">
+        <div class="portfolio-overlay"><div class="portfolio-overlay-text"><i class="fas fa-expand"></i><span>Sign Board</span></div></div>
+      </a>
+      <a href="led-sign.html" class="portfolio-item" data-reveal data-reveal-delay="100">
+        <img src="images/led/led1.jpg" alt="LED Signage" loading="lazy">
+        <div class="portfolio-overlay"><div class="portfolio-overlay-text"><i class="fas fa-expand"></i><span>LED Sign</span></div></div>
+      </a>
+      <a href="visiting-cards.html" class="portfolio-item" data-reveal data-reveal-delay="150">
+        <img src="images/cards/card1.jpg" alt="Visiting Cards" loading="lazy">
+        <div class="portfolio-overlay"><div class="portfolio-overlay-text"><i class="fas fa-expand"></i><span>Visiting Cards</span></div></div>
+      </a>
+      <a href="flex-banner.html" class="portfolio-item" data-reveal data-reveal-delay="200">
+        <img src="images/flex/flex1.jpg" alt="Flex Banner" loading="lazy">
+        <div class="portfolio-overlay"><div class="portfolio-overlay-text"><i class="fas fa-expand"></i><span>Flex Banner</span></div></div>
+      </a>
+      <a href="brochures.html" class="portfolio-item" data-reveal data-reveal-delay="250">
+        <img src="images/brochures/brochure1.jpg" alt="Brochures" loading="lazy">
+        <div class="portfolio-overlay"><div class="portfolio-overlay-text"><i class="fas fa-expand"></i><span>Brochure</span></div></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:3rem;" data-reveal>
+      <a href="about.html#portfolio" class="btn-outline">View Full Portfolio <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="testimonials-container">
+    <div class="testimonials-header">
+      <div class="section-label" data-reveal>Client Reviews</div>
+      <h2 class="section-title" data-reveal data-reveal-delay="100">What Our <span class="gold">Clients Say</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-reveal>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Absolutely incredible quality! The sign board they made for my shop looks stunning. Got so many compliments from customers. AM Digital Prints is the best in Bangalore!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div><div class="testimonial-name">Ravi Kumar</div><div class="testimonial-role">Restaurant Owner, Banashankari</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-reveal data-reveal-delay="150">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Fast delivery, great prices, and the visiting cards are premium quality. I've been using them for 3 years now. Never disappointed!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div><div class="testimonial-name">Priya Sharma</div><div class="testimonial-role">Business Consultant</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-reveal data-reveal-delay="300">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The LED signage for our showroom is just WOW. Exact design, perfect colors, installed on time. Professional team and great after-service support!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div><div class="testimonial-name">Suresh Reddy</div><div class="testimonial-role">Showroom Manager</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-container">
+    <div class="cta-inner">
+      <div class="section-label" style="justify-content:center;" data-reveal>Let's Work Together</div>
+      <h2 class="cta-title" data-reveal data-reveal-delay="100">Ready to Make Your<br><span class="italic">Brand Unforgettable?</span></h2>
+      <p class="cta-sub" data-reveal data-reveal-delay="200">Talk to us today and get a custom quote for your printing needs. Fast response, premium service, zero compromise.</p>
+      <div class="cta-actions" data-reveal data-reveal-delay="300">
+        <a href="tel:+919739706789" class="btn-primary"><i class="fas fa-phone-alt"></i> Call +91 97397 06789</a>
+        <a href="https://wa.me/919739706789?text=Hi! I want to discuss my printing requirements." target="_blank" class="btn-green"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        <a href="contact.html" class="btn-outline">Get a Quote</a>
+      </div>
+      <p class="cta-address" data-reveal data-reveal-delay="400">
+        <i class="fas fa-map-marker-alt"></i>
+        No 481/2, 1st Floor, 50 Feet Road, Banashankari 3rd Stage, Bangalore — 560085
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-name">AM Digital Prints</div>
+      <div class="footer-tagline">Your Complete Printing &amp; Branding Destination</div>
+      <p class="footer-desc">Bangalore's trusted name for premium printing and branding solutions. Quality craftsmanship, fast delivery, unbeatable prices.</p>
+      <div class="footer-gstin">GSTIN: 29FUZPD5992L1ZB</div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="signboard.html">Sign Boards</a></li>
+        <li><a href="led-sign.html">LED Signage</a></li>
+        <li><a href="flex-banner.html">Flex Banners</a></li>
+        <li><a href="visiting-cards.html">Visiting Cards</a></li>
+        <li><a href="brochures.html">Brochures</a></li>
+        <li><a href="vinyl.html">Vinyl Stickers</a></li>
+        <li><a href="standee.html">Standees</a></li>
+        <li><a href="sunboard.html">Sunboard</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">All Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://www.instagram.com/am_digital_prints" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="footer-contact-text"><a href="tel:+919739706789">+91 97397 06789</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon" style="color:#25d366;"><i class="fab fa-whatsapp"></i></div>
+        <div class="footer-contact-text"><a href="https://wa.me/919739706789" target="_blank">WhatsApp Chat</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="footer-contact-text">No 481/2, 1st Floor, 50 Feet Road, Banashankari 3rd Stage, Bangalore — 560085</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span class="current-year"></span> AM Digital Prints. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/am_digital_prints?igsh=aDFuMGMwbmM0cWg2" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/919739706789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="tel:+919739706789"><i class="fas fa-phone-alt"></i></a>
+    </div>
+    <p class="footer-credit">Made with <i class="fas fa-heart" style="color:var(--red)"></i> in Bangalore &nbsp;·&nbsp; Made by <a href="#" class="footer-credit-link">Trion Code Solutions</a></p>
+  </div>
+</footer>
+
+<script src="am-scripts.js"></script>
+</body>
+</html>

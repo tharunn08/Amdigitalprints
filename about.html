@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — AM Digital Prints, Bangalore</title>
+  <link rel="stylesheet" href="am-styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .about-hero { padding:10rem 0 7rem; position:relative; overflow:hidden; }
+    .about-hero-bg { position:absolute;inset:0; background: radial-gradient(ellipse at 70% 40%, rgba(200,16,46,0.09) 0%, transparent 60%); }
+    .about-hero-grid { position:absolute;inset:0;opacity:0.025;background-image:linear-gradient(rgba(200,16,46,1) 1px,transparent 1px),linear-gradient(90deg,rgba(200,16,46,1) 1px,transparent 1px);background-size:60px 60px; }
+    .about-container { max-width:1280px;margin:0 auto;padding:0 2rem;position:relative;z-index:2; }
+    .about-hero-grid-layout { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center; }
+    .breadcrumb { display:flex;align-items:center;gap:0.6rem;font-size:0.75rem;color:var(--text-dim);letter-spacing:0.1em;margin-bottom:2rem; }
+    .breadcrumb a { color:var(--gold);text-decoration:none; }
+    .about-hero-title { font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);color:var(--white);font-weight:700;line-height:1.1;margin-bottom:1.5rem; }
+    .about-hero-desc { color:var(--text-dim);font-size:1rem;line-height:1.9;margin-bottom:2rem; }
+    .about-store-img { border-radius:var(--radius);overflow:hidden;border:1px solid var(--glass-border); position:relative; }
+    .about-store-img img { width:100%;height:460px;object-fit:cover;display:block;filter: brightness(1); }
+    .about-store-img-ph { width:100%;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;color:rgba(200,16,46,0.25);background:linear-gradient(135deg,var(--black-3),var(--black-4)); }
+    .about-store-img-ph i { font-size:4rem; }
+    .about-store-badge { position:absolute;bottom:2rem;left:2rem;padding:1.2rem 1.8rem;background:rgba(255,255,255,0.95);border:1px solid var(--glass-border);border-radius:var(--radius-sm);backdrop-filter:blur(20px); }
+    .about-store-badge-num { font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700;line-height:1; }
+    .about-store-badge-label { font-size:0.72rem;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase;margin-top:0.3rem; }
+    .about-story { padding:7rem 0; }
+    .about-story-container { max-width:1280px;margin:0 auto;padding:0 2rem; }
+    .about-story-grid { display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start; }
+    .story-text h2 { font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--white);font-weight:700;margin-bottom:1.5rem;line-height:1.2; }
+    .story-text p { color:var(--text-dim);font-size:0.95rem;line-height:1.9;margin-bottom:1.2rem; }
+    .story-quote { border-left:3px solid var(--gold);padding:1.2rem 1.8rem;margin:2rem 0;background:rgba(200,16,46,0.05);border-radius:0 var(--radius-sm) var(--radius-sm) 0; }
+    .story-quote p { color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;margin:0; }
+    .story-values { display:flex;flex-direction:column;gap:1.2rem; }
+    .value-item { padding:1.8rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);display:flex;gap:1.2rem;align-items:flex-start;transition:var(--transition); }
+    .value-item:hover { border-color:rgba(200,16,46,0.4);transform:translateX(4px); }
+    .value-icon { width:46px;height:46px;border-radius:12px;background:rgba(200,16,46,0.1);border:1px solid rgba(200,16,46,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gold);flex-shrink:0; }
+    .value-content h4 { font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:0.4rem; }
+    .value-content p { font-size:0.83rem;color:var(--text-dim);line-height:1.7;margin:0; }
+    .about-stats { padding:5rem 0;background:var(--black-2);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border); }
+    .about-stats-container { max-width:1280px;margin:0 auto;padding:0 2rem; }
+    .about-stats-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center; }
+    .about-stat { padding:2.5rem 1.5rem; }
+    .about-stat-num { font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:0.6rem; }
+    .about-stat-label { font-size:0.78rem;color:var(--text-dim);letter-spacing:0.16em;text-transform:uppercase;font-weight:600; }
+    .portfolio-section { padding:7rem 0; }
+    .portfolio-container { max-width:1280px;margin:0 auto;padding:0 2rem; }
+    .portfolio-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3.5rem; }
+    .port-item { border-radius:var(--radius-sm);overflow:hidden;background:var(--black-3);border:1px solid var(--glass-border);aspect-ratio:4/3;position:relative;display:block;text-decoration:none;cursor:pointer; }
+    .port-item img { width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease; }
+    .port-item-ph { width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.7rem;color:rgba(200,16,46,0.2);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase; }
+    .port-item-ph i { font-size:1.8rem; }
+    .port-item:hover img { transform:scale(1.08); }
+    .port-overlay { position:absolute;inset:0;background:rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.4s; }
+    .port-item:hover .port-overlay { opacity:1; }
+    .port-overlay span { font-size:0.7rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase; }
+    .about-cta { padding:6rem 0;text-align:center; }
+    .about-cta-container { max-width:800px;margin:0 auto;padding:0 2rem; }
+    @media(max-width:1024px){.about-hero-grid-layout,.about-story-grid{grid-template-columns:1fr}.about-story-grid{gap:3rem}.about-store-img{display:none}}
+    @media(max-width:768px){.about-stats-grid{grid-template-columns:repeat(2,1fr)}.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.about-stats-grid{grid-template-columns:1fr}.portfolio-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo-wrap">
+      <img src="logo.png" alt="AM Digital Prints" class="preloader-logo-img">
+      <div class="preloader-ring"></div>
+    </div>
+    <div class="preloader-brand">AM Digital Prints</div>
+    <div class="preloader-tagline">Your Complete Printing &amp; Branding Destination</div>
+    <div class="preloader-bar"></div>
+  </div>
+</div>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<div class="page-transition"></div>
+<a href="https://wa.me/919739706789?text=Hi! I want to know more about AM Digital Prints." class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="AM Digital Prints"><div class="nav-logo-text"><span class="nav-logo-name">AM Digital Prints</span><span class="nav-logo-tagline">Your Complete Printing &amp; Branding Destination</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a href="https://www.instagram.com/am_digital_prints" target="_blank" style="color:#e1306c;"><i class="fab fa-instagram"></i></a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+919739706789" class="btn-call"><i class="fas fa-phone-alt"></i> Call Now</a>
+      <a href="https://wa.me/919739706789" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-close" style="position:absolute;top:2rem;right:2rem;background:none;border:none;color:var(--cream);font-size:2rem;cursor: pointer;"><i class="fas fa-times"></i></button>
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta" style="margin-top:1rem;">
+    <a href="tel:+919739706789" class="btn-primary" style="justify-content:center;"><i class="fas fa-phone-alt"></i> Call Now</a>
+    <a href="https://wa.me/919739706789" target="_blank" class="btn-green" style="justify-content:center;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</div>
+
+<section class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div class="about-hero-grid"></div>
+  <div class="about-container">
+    <div class="about-hero-grid-layout">
+      <div>
+        <div class="breadcrumb" data-reveal><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:0.5rem;"></i><span>About Us</span></div>
+        <div class="section-label" data-reveal>Our Story</div>
+        <h1 class="about-hero-title" data-reveal data-reveal-delay="100">
+          Bangalore's Most <span style="color:var(--gold);">Trusted</span> Print Studio
+        </h1>
+        <p class="about-hero-desc" data-reveal data-reveal-delay="200">
+          For over a decade, AM Digital Prints has been the backbone of hundreds of Bangalore businesses — from local shops to large corporations. We are more than a print shop; we are your brand's most reliable creative partner.
+        </p>
+        <div data-reveal data-reveal-delay="300" style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="services.html" class="btn-primary"><i class="fas fa-layer-group"></i> Our Services</a>
+          <a href="contact.html" class="btn-outline">Get In Touch</a>
+        </div>
+      </div>
+      <div class="about-store-img" data-reveal="right" data-reveal-delay="200">
+        <img src="store.jpg" alt="AM Digital Prints Store, Banashankari 3rd Stage Bangalore" loading="lazy" style="width:100%;height:460px;object-fit:cover;display:block;">
+        <div class="about-store-badge">
+          <div class="about-store-badge-num">10+</div>
+          <div class="about-store-badge-label">Years of Excellence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-stats">
+  <div class="about-stats-container">
+    <div class="about-stats-grid">
+      <div class="about-stat" data-reveal>
+        <div class="about-stat-num"><span data-target="10" data-suffix="+">0+</span></div>
+        <div class="about-stat-label">Years in Business</div>
+      </div>
+      <div class="about-stat" data-reveal data-reveal-delay="100">
+        <div class="about-stat-num"><span data-target="500" data-suffix="+">0+</span></div>
+        <div class="about-stat-label">Happy Clients</div>
+      </div>
+      <div class="about-stat" data-reveal data-reveal-delay="200">
+        <div class="about-stat-num"><span data-target="2000" data-suffix="+">0+</span></div>
+        <div class="about-stat-label">Orders Completed</div>
+      </div>
+      <div class="about-stat" data-reveal data-reveal-delay="300">
+        <div class="about-stat-num"><span data-target="8" data-suffix="">0</span></div>
+        <div class="about-stat-label">Premium Services</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-story">
+  <div class="about-story-container">
+    <div class="about-story-grid">
+      <div class="story-text" data-reveal>
+        <div class="section-label">Who We Are</div>
+        <h2>Crafting <span style="color:var(--gold)">Print Excellence</span> Since a Decade</h2>
+        <p>AM Digital Prints was founded with one simple belief — every business, no matter its size, deserves world-class print and branding. What started as a small printing shop in Banashankari has grown into one of Bangalore's most trusted full-service print studios.</p>
+        <p>We specialize in everything from bold outdoor signage and glowing LED displays to refined visiting cards and corporate brochures. Every order — big or small — receives the same commitment to quality, precision, and timely delivery that has made us the go-to printing partner for hundreds of Bangalore businesses.</p>
+        <div class="story-quote">
+          <p>"We don't just print — we build brands. Every product we deliver carries our commitment to excellence."</p>
+        </div>
+        <p>Located in Banashankari 3rd Stage, we are proud to serve businesses across Bangalore with GST-compliant billing, same-day express services, and personalized consultation on every project.</p>
+      </div>
+      <div class="story-values" data-reveal data-reveal-delay="200">
+        <div style="margin-bottom:0.5rem;">
+          <div class="section-label">Our Values</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:1.5rem;">What We Stand For</h3>
+        </div>
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-gem"></i></div>
+          <div class="value-content"><h4>Quality Without Compromise</h4><p>We source the finest materials and use cutting-edge technology to ensure every product exceeds expectations.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-clock"></i></div>
+          <div class="value-content"><h4>Reliability & Speed</h4><p>We respect your time. Promised delivery dates are sacred to us — same-day, next-day, or scheduled.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-handshake"></i></div>
+          <div class="value-content"><h4>Client Partnership</h4><p>We don't just take orders. We understand your vision and offer design guidance to make your brand shine.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="value-content"><h4>Trusted & Transparent</h4><p>GST billing, fair pricing, no hidden charges. We build long-term relationships on honesty.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-section" id="portfolio">
+  <div class="portfolio-container">
+    <div style="text-align:center;" data-reveal>
+      <div class="section-label" style="justify-content:center;">Portfolio</div>
+      <h2 class="section-title" data-reveal data-reveal-delay="100">Work We're <span class="gold">Proud Of</span></h2>
+      <p style="color:var(--text-dim);max-width:480px;margin:1rem auto 0;font-size:0.9rem;line-height:1.8;" data-reveal data-reveal-delay="200">A glimpse into the projects we've delivered for Bangalore's businesses.</p>
+    </div>
+    <div class="portfolio-grid">
+      <a href="signboard.html" class="port-item" data-reveal>
+        <img src="images/signboard/signboard1.jpg" alt="Sign Board" loading="lazy">
+        <div class="port-overlay"><span>Sign Board</span></div>
+      </a>
+      <a href="led-sign.html" class="port-item" data-reveal data-reveal-delay="100">
+        <img src="images/led/led1.jpg" alt="LED Signage" loading="lazy">
+        <div class="port-overlay"><span>LED Sign</span></div>
+      </a>
+      <a href="flex-banner.html" class="port-item" data-reveal data-reveal-delay="200">
+        <img src="images/flex/flex1.jpg" alt="Flex Banner" loading="lazy">
+        <div class="port-overlay"><span>Flex Banner</span></div>
+      </a>
+      <a href="visiting-cards.html" class="port-item" data-reveal data-reveal-delay="100">
+        <img src="images/cards/card1.jpg" alt="Visiting Cards" loading="lazy">
+        <div class="port-overlay"><span>Visiting Cards</span></div>
+      </a>
+      <a href="brochures.html" class="port-item" data-reveal data-reveal-delay="200">
+        <img src="images/brochures/brochure1.jpg" alt="Brochures" loading="lazy">
+        <div class="port-overlay"><span>Brochures</span></div>
+      </a>
+      <a href="standee.html" class="port-item" data-reveal data-reveal-delay="300">
+        <img src="images/standee/standee1.jpg" alt="Standee" loading="lazy">
+        <div class="port-overlay"><span>Standee</span></div>
+      </a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-cta">
+  <div class="about-cta-container">
+    <div style="padding:4rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);text-align:center;position:relative;overflow:hidden;" data-reveal>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,0.07) 0%,transparent 70%);pointer-events:none;"></div>
+      <div class="section-label" style="justify-content:center;margin-bottom:1.2rem;position:relative;z-index:2;">Ready to Work Together?</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--white);margin-bottom:1rem;position:relative;z-index:2;">Let's Create Something <span style="color:var(--gold)">Amazing</span></h2>
+      <p style="color:var(--text-dim);margin-bottom:2rem;font-size:0.95rem;position:relative;z-index:2;">Contact us today and let's bring your brand vision to life. Fast response guaranteed.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;">
+        <a href="tel:+919739706789" class="btn-primary"><i class="fas fa-phone-alt"></i> Call Now</a>
+        <a href="https://wa.me/919739706789?text=Hi! I'd like to discuss a project." target="_blank" class="btn-green"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="contact.html" class="btn-outline">Send Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-name">AM Digital Prints</div>
+      <div class="footer-tagline">Your Complete Printing &amp; Branding Destination</div>
+      <p class="footer-desc">Bangalore's trusted name for premium printing and branding solutions.</p>
+      <div class="footer-gstin">GSTIN: 29FUZPD5992L1ZB</div>
+    </div>
+    <div class="footer-col"><h4>Services</h4><ul>
+      <li><a href="signboard.html">Sign Boards</a></li><li><a href="led-sign.html">LED Signage</a></li>
+      <li><a href="flex-banner.html">Flex Banners</a></li><li><a href="visiting-cards.html">Visiting Cards</a></li>
+      <li><a href="brochures.html">Brochures</a></li><li><a href="vinyl.html">Vinyl Stickers</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4>
+      <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fas fa-phone-alt"></i></div><div class="footer-contact-text"><a href="tel:+919739706789">+91 97397 06789</a></div></div>
+      <div class="footer-contact-item"><div class="footer-contact-icon" style="color:#25d366;border-color:rgba(37,211,102,0.3)"><i class="fab fa-whatsapp"></i></div><div class="footer-contact-text"><a href="https://wa.me/919739706789" target="_blank">WhatsApp Chat</a></div></div>
+      <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div><div class="footer-contact-text">Banashankari 3rd Stage, Bangalore — 560085</div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span class="current-year"></span> AM Digital Prints. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/am_digital_prints" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/919739706789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p class="footer-credit">Made with <i class="fas fa-heart" style="color:var(--red)"></i> in Bangalore &nbsp;·&nbsp; Made by <a href="#" class="footer-credit-link">Trion Code Solutions</a></p>
+  </div>
+</footer>
+<script src="am-scripts.js"></script>
+</body>
+</html>
